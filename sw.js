@@ -2,7 +2,7 @@
  * Responde desde la caché y, si hay internet, se actualiza por detrás.
  * Cambia VERSION cuando publiques cambios importantes.
  */
-const VERSION = 'cuadre-v7';
+const VERSION = 'cuadre-v9';
 const ASSETS = [
   './',
   './index.html',

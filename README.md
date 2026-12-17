@@ -37,6 +37,8 @@ Para probarla en el ordenador: `python3 -m http.server 8000` dentro de la carpet
 
 Los datos viven solo en ese móvil. En **Ajustes → Hacer copia** se genera un archivo `.json` que puedes mandarte por WhatsApp o Telegram. Con **Restaurar** lo recuperas en otro teléfono. La app te avisa si llevas más de 14 días sin hacer una copia.
 
+También puedes exportar productos, visitas, ventas, pagos y gastos a CSV desde Ajustes. Las operaciones que cambien datos críticos usan deshacer inmediato y rechazan fechas futuras. Para separar el modo propietario del modo punto de venta, abre `?punto=<id>` en una copia de la app de ese punto.
+
 ## Estructura
 
 ```
