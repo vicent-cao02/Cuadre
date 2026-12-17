@@ -16,6 +16,11 @@ hecho, qué falta, en qué orden hacerlo y cómo saber que ya quedó terminada**
 - **Ya publicado:** la app está en GitHub Pages, con repositorio público y despliegue automático desde `main`.
 - **Lo que ya funciona:** productos (con costo promedio y entradas de stock), visitas, historial, calculadora
   de precios, resumen, dos monedas sin convertir, copia/restauración en JSON, PWA instalable y uso sin conexión.
+- **Decisión acordada para dos teléfonos:** tú usarás el modo dueño para administrar todos los puntos. Ella
+  tendrá la misma app con las funciones operativas completas, pero limitada a su punto y sin compras ni
+  administración de otros puntos. Ambos sincronizarán cambios por internet y conservarán una copia JSON
+  manual como respaldo. Las entregas pueden registrarse desde cualquiera de los dos teléfonos y se verifican
+  al cuadrar.
 - **Lo más urgente** antes de dármela por terminada:
   1. que un fallo al guardar nunca sea silencioso y que restaurar una copia valide y proteja los datos;
   2. arreglar la lectura de importes como `1,500` (hoy se interpreta como 1.5);
@@ -27,6 +32,54 @@ hecho, qué falta, en qué orden hacerlo y cómo saber que ya quedó terminada**
 - **Siguiente paso:** respóndeme las decisiones D1–D6. La Fase 1 se puede empezar sin esperar esas respuestas.
 
 ---
+
+## 0.1 Modelo acordado de dueño y punto
+
+La aplicación tendrá una sola experiencia clara, no dos aplicaciones ni procesos paralelos.
+
+| Concepto | Dueño | Operadora del punto |
+|---|---|---|
+| Visión | Todos los puntos y el inventario global | Solo su punto |
+| Productos | Crear, editar y administrar precios | Ver y utilizar los productos asignados |
+| Compras | Sí | No |
+| Entregas | Entregar mercancía | Confirmar mercancía recibida o registrar una entrega |
+| Ventas y cobros | Registrar y consultar | Registrar y consultar su punto |
+| Devoluciones y pérdidas | Sí | Sí, dentro de su punto |
+| Conteo físico | Sí | Sí, dentro de su punto |
+| Otros puntos | Sí | No |
+
+### Cómo funcionará una visita real
+
+1. Ella abre el mismo tipo de pantalla que tú usas para registrar la visita.
+2. Cuenta las ventas por producto, registra cobros y deja las diferencias visibles.
+3. La información se sincroniza con tu teléfono al recuperar internet.
+4. Tú puedes abrir ese punto y revisar las ventas, el efectivo cobrado, las unidades restantes y lo pendiente.
+5. Al entregarte el dinero se registra el cobro o el cierre del cuadrado.
+6. Si ella registró una entrega o tú hiciste una entrega, ambas quedan como movimientos con fecha y quedan
+   pendientes de verificación hasta que se cuadre físicamente.
+
+### Flujo de datos
+
+- Cada punto tendrá su propio inventario disponible y su propio resumen por moneda.
+- Las ventas se descuentan del inventario del punto que las realizó.
+- Los cobros no mezclan USD con CUP.
+- Las operaciones tendrán un identificador y una fecha de cambio para sincronizar sin duplicados.
+- Dos dispositivos podrán trabajar sin conexión y enviar sus movimientos al recuperar internet.
+- Si ambos modifican el mismo registro, la app mostrará el conflicto y conservará ambos estados hasta que
+  el dueño lo resuelva.
+- La copia JSON manual seguirá disponible como respaldo, migración y recuperación ante una falla.
+
+### Primer alcance de sincronización
+
+La primera implementación no incluirá cuentas, permisos comerciales complejos ni facturación. El objetivo
+mínimo será:
+
+1. Vincular dos teléfonos a una misma colección de puntos.
+2. Limitar el teléfono de ella a un único punto.
+3. Sincronizar productos, entregas, ventas, cobros, devoluciones y conteos.
+4. Permitir usar ambas copias sin conexión.
+5. Evitar que una venta se duplique o que el inventario del punto quede negativo.
+6. Mostrar en el teléfono del dueño qué movimientos hizo ella y cuándo se sincronizaron.
 
 ## 1. Estado actual
 
@@ -368,8 +421,9 @@ Pruebas con datos generados: `entregadas = vendidas + quedan (+ devueltas + perd
 | **Fase 0 · Publicar** ✅ | Repositorio público, Pages, HTTPS, plan, README, primera publicación verificada. | Hecho | La URL pública carga y el flujo principal funciona. |
 | **Fase 1 · Base segura** | B1, B2, B3, B7, A7, A8, A9, A10, C1, C2, C3, F1, D3 | 3–5 días | Los datos no se pierden en silencio, las copias se validan y el CI frena un fallo. |
 | **Fase 2 · Cuadre real** | A1–A6 según D1–D4; C6, C8; F6 | 4–8 días | Los números de la app coinciden con el negocio real: deudas, devoluciones, comisiones o varios puntos, según aplique. |
-| **Fase 3 · Pulido y confianza** | C4, C5, C7, C9, C10, D1, D2, D4, D5, E1–E4, F2, F4, F5 | 3–5 días | Se instala, se actualiza y se usa cómodamente en teléfonos reales; privacidad y accesibilidad resueltas. |
-| **Fase 4 · Uso real y 1.0** | Usarla a diario en paralelo (con copias), corregir lo que salga, cerrar el checklist, etiquetar `v1.0.0`. | 2–4 semanas | Pasa el checklist de la sección 6 y tú das el visto bueno. |
+| **Fase 3 · Sincronización simple** | Vincular dos teléfonos, separar el alcance por punto, sincronizar movimientos, resolver conflictos básicos y conservar copias manuales. | 5–8 días | Tú y ella pueden operar sin conexión y ver los mismos movimientos al sincronizar. |
+| **Fase 4 · Pulido y confianza** | C4, C5, C7, C9, C10, D1, D2, D4, D5, E1–E4, F2, F4, F5 | 3–5 días | Se instala, se actualiza y se usa cómodamente en teléfonos reales; privacidad y accesibilidad resueltas. |
+| **Fase 5 · Uso real y 1.0** | Usarla a diario en paralelo (con copias), corregir lo que salga, cerrar el checklist, etiquetar `v1.0.0`. | 2–4 semanas | Pasa el checklist de la sección 6 y tú das el visto bueno. |
 
 **Empiezo por la Fase 1**, que no depende de tus respuestas. Si D1/D2/D3/D4 son «sí», la Fase 2 se hace
 antes y con más peso; si no, se acorta.
