@@ -1,5 +1,9 @@
 # Cuadre — Tu reventa, en claro
 
+**App pública:** <https://vicent-cao02.github.io/Cuadre/> · **Repositorio:** <https://github.com/vicent-cao02/Cuadre>
+
+El plan para terminarla está en [PLAN.md](PLAN.md).
+
 App para el móvil que lleva el control de la reventa en consignación: qué productos entregas, qué se vende en cada visita, cuánto te deben y qué parte es inversión y qué parte es ganancia. **Tu reventa, en claro.** Funciona sin conexión, guarda los datos en el propio teléfono y trabaja con **dos monedas sin convertir**: cada producto va en dólares (USD) o en pesos (CUP), según cómo lo compraste, y se cobra en esa misma moneda. Las cuentas de cada moneda se llevan por separado.
 
 ## Pantallas
@@ -12,16 +16,20 @@ App para el móvil que lleva el control de la reventa en consignación: qué pro
 | **Historial** | Visitas agrupadas por mes, con totales. |
 | **Precios** | Calculadora: compra + % (10, 15, 20, 25, 30, 40) = precio de venta, o al revés. Totales del lote. Opcional: comprobar con el precio del mercado si queda margen para el punto de venta. |
 
-## Publicar en GitHub Pages e instalar
+## Publicación e instalación
 
-El proyecto incluye un flujo de GitHub Actions en `.github/workflows/pages.yml`. Al subir los cambios a `main` o `master`, publica la app en GitHub Pages. Para activarlo:
+La app está publicada en **<https://vicent-cao02.github.io/Cuadre/>** (repositorio público: <https://github.com/vicent-cao02/Cuadre>).
 
-1. Crea un repositorio en GitHub y sube esta carpeta a la rama `main` o `master`.
-2. En **Settings → Pages**, elige **GitHub Actions** como fuente de publicación.
-3. Espera a que termine el flujo **Deploy to GitHub Pages** en la pestaña **Actions**. La dirección aparecerá en **Settings → Pages**.
-4. Abre esa dirección en el teléfono. En Android, usa Chrome → menú ⋮ → **Instalar aplicación** o **Añadir a pantalla de inicio**. En iPhone, abre el enlace en Safari → **Compartir → Añadir a pantalla de inicio**.
+El flujo `.github/workflows/pages.yml` publica en GitHub Pages cada push a `main` (también se puede lanzar a mano desde **Actions → Deploy to GitHub Pages**). La fuente de Pages está configurada como **GitHub Actions**.
 
-La app usa rutas relativas para funcionar tanto en un dominio raíz como en una URL de proyecto (`usuario.github.io/repositorio/`). El manifiesto y el service worker permiten instalarla y usarla sin conexión después de la primera visita. Los datos se guardan localmente en cada teléfono; instalarla en otro dispositivo no transfiere los datos.
+Para instalarla en el teléfono, abre la dirección en:
+
+- **Android (Chrome):** menú ⋮ → **Instalar aplicación** o **Añadir a pantalla de inicio**.
+- **iPhone (Safari):** **Compartir → Añadir a pantalla de inicio**.
+
+La app usa rutas relativas para funcionar igual en un dominio raíz que en una URL de proyecto (`usuario.github.io/repositorio/`). El manifiesto y el service worker permiten instalarla y usarla sin conexión después de la primera visita. Los datos se guardan localmente en cada teléfono; instalarla en otro dispositivo no transfiere los datos. La URL es pública; los datos de cada teléfono no se suben a GitHub.
+
+**Publicar cambios:** pasa `node --test`, sube `VERSION` en `sw.js` para que los móviles descarten la caché vieja y haz push a `main`. Espera a que el flujo **Deploy to GitHub Pages** termine en la pestaña **Actions** y comprueba la URL. El plan completo está en [PLAN.md](PLAN.md).
 
 Para probarla en el ordenador: `python3 -m http.server 8000` dentro de la carpeta y abre http://localhost:8000.
 
@@ -40,6 +48,7 @@ js/app.js             pantallas e interacción
 sw.js                 caché para funcionar sin conexión (sube VERSION al publicar cambios)
 manifest.webmanifest  datos para instalarla como app
 tests/                pruebas de cálculos monetarios y compatibilidad de datos
+PLAN.md               qué falta para terminar la app, prioridades y criterios de aceptación
 ```
 
 Ejecuta las pruebas con `node --test`.
